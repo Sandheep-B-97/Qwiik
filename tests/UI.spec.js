@@ -1,19 +1,41 @@
-import {test, expect} from '@playwright/test'
+import { test, expect } from '@playwright/test'
 
-test("Playwright", async({page})=>{
-await page.goto("https://www.saucedemo.com/")
-await page.locator("#user-name").fill("standard_user")
-await page.locator("#password").fill("secret_sauce")
-await page.locator("#login-button").click()
-await page.locator("//select[@class='product_sort_container']").selectOption({value:"lohi"})
-await page.locator("//div[text()='Sauce Labs Onesie']").click()
-await page.locator("#add-to-cart").click()
-await page.locator("//a[@class='shopping_cart_link']").click()
-await page.locator("#checkout").click()
-await page.locator("#first-name").fill("Sandheep")
-await page.locator("#last-name").fill("Babu")
-await page.locator("#postal-code").fill("641107")
-await page.locator("#continue").click()
+test("Purchase Sauce Labs Onesie", async ({ page }) => {
 
+  // Given I am on the SauceDemo login page
+  await page.goto("https://www.saucedemo.com/")
+
+  // When I enter username and password
+  await page.fill("#user-name", "standard_user")
+  await page.fill("#password", "secret_sauce")
+
+  // And I click the login button
+  await page.click("#login-button")
+
+  // And I sort products by price low to high
+  await page.selectOption(".product_sort_container", { value: "lohi" })
+
+  // And I select "Sauce Labs Onesie"
+  await page.click("text=Sauce Labs Onesie")
+
+  // And I add it to the cart
+  await page.click("#add-to-cart")
+
+  // And I go to the shopping cart
+  await page.click(".shopping_cart_link")
+
+  // And I proceed to checkout
+  await page.click("#checkout")
+
+  // And I fill in my first name, last name, and postal code
+  await page.fill("#first-name", "Sandheep")
+  await page.fill("#last-name", "Babu")
+  await page.fill("#postal-code", "641107")
+
+  // And I continue to the next step
+  await page.click("#continue")
+
+  // Then I finish the purchase
+  await page.click("#finish")
 
 })
