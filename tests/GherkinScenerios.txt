@@ -1,0 +1,14 @@
+Feature: Purchase a product on SauceDemo
+
+  Scenario: Purchase Sauce Labs Onesie
+    Given I am on the SauceDemo login page
+    When I enter username standard_user and password secret_sauce
+    And I click the login button
+    And I sort products by price low to high
+    And I select Sauce Labs Onesie
+    And I add it to the cart
+    And I go to the shopping cart
+    And I proceed to checkout
+    And I fill in first name Sandheep, last name Babu, and postal code 641107
+    And I continue to the next step
+    Then I finish the purchase
